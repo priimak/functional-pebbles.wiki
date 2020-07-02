@@ -74,18 +74,19 @@ failures.forEach(error -> System.out.println(error.getMessage()));
 ```
 vs
 ```java
-Tuple<List<Tuple<Path, Integer>>, List<Throwable>> results =
-    Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo"))) 
-        .getOrElse(Stream.empty()) 
-        .map(
-            file ->
-                Try(() -> Tuple(file, Files.readAllBytes(file).length))
-                    .recoverWith(error -> Failure(new IOException(
-                        file + " - " + error.getClass().getSimpleName() + " " + error.getMessage()
-                    )))
-        ) 
-        .collect(Try.partition());
-
-results._1.forEach(fileData -> System.out.printf("%s has size of %s bytes\n", fileData._1, fileData._2));
-results._2.forEach(error -> System.out.println(error.getMessage()));
+Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo"))) 
+    .getOrElse(Stream.empty()) 
+    .map(file ->
+        Try(() -> Tuple(file, Files.readAllBytes(file).length))
+            .recoverWith(error1 -> Failure(new IOException(
+                file + " - " + error1.getClass().getSimpleName() + " " + error1.getMessage()
+            )))
+    ) 
+    .collect(Try.partition()) 
+    .forEach(
+        filesResults -> filesResults.forEach(
+            fileData -> System.out.printf("%s has size of %s bytes\n", fileData._1, fileData._2)
+        ),
+        errors -> errors.forEach(error -> System.out.println(error.getMessage()))
+    );
 ```
