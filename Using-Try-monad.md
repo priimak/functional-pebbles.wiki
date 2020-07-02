@@ -78,8 +78,8 @@ Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo")))
     .getOrElse(Stream.empty()) 
     .map(file ->
         Try(() -> Tuple(file, Files.readAllBytes(file).length))
-            .recoverWith(error1 -> Failure(new IOException(
-                file + " - " + error1.getClass().getSimpleName() + " " + error1.getMessage()
+            .recoverWith(err -> Failure(new IOException(
+                file + " - " + err.getClass().getSimpleName() + " " + err.getMessage()
             )))
     ) 
     .collect(Try.partition()) 
