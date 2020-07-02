@@ -3,6 +3,7 @@ In the examples below assume following imports
 import static xyz.devfortress.functional.pebbles.Try.Try;
 import static xyz.devfortress.functional.pebbles.Try.Success;
 import static xyz.devfortress.functional.pebbles.Try.Failure;
+import static xyz.devfortress.functional.pebbles.Tuple.Tuple;
 ```
 
 ***
