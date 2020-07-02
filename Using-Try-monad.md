@@ -6,7 +6,7 @@ import static xyz.devfortress.functional.pebbles.Try.Failure;
 ```
 
 ***
-## Read env. variable as int and supply default is not present or unable to parse.
+## Read env. variable as int and supply default if not present or unable to parse.
 ```java
 String numThreadsEnv = System.getenv("NUM_THREADS");
 int numThreads;
