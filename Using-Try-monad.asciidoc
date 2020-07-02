@@ -50,10 +50,10 @@ vs
 ```java
 List<Integer> result = numbers.stream()
     .map(num ->                                                 
-        Try(() -> Integer.parseInt(num)).recover($ -> Integer.parseInt(num, 16))
-    )                                   
-    .flatMap(num -> num.toOptional().stream())
-    .collect(Collectors.toList());
+        Try(() -> Integer.parseInt(num)) 🅐
+            .recover($ -> Integer.parseInt(num, 16)) 🅑
+    ) 🅒
+    .collect(Try.valuesCollector()); 🅓
 ```
 ### Read all files in a directory and report their sizes and errors separately if unable to read
 ```java
