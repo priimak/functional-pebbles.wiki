@@ -49,3 +49,43 @@ List<Integer> result = numbers.stream()
     .flatMap(num -> num.toOptional().stream())
     .collect(Collectors.toList());
 ```
+### Read all files in a directory and report their sizes and errors separately if unable to read
+```java
+List<Path> listOfFiles;
+try {
+    listOfFiles = Files.list(Paths.get("/home/priimak/tmp/foo")).collect(Collectors.toList());
+} catch (IOException ignore) {
+    listOfFiles = Collections.emptyList();
+}
+
+List<Tuple<Path, Integer>> filesData = new ArrayList<>();
+List<Throwable> failures = new ArrayList<>();
+for (Path file : listOfFiles) {
+    try {
+        filesData.add(new Tuple<>(file, Files.readAllBytes(file).length));
+    } catch (Throwable error) {
+        failures.add(new IOException(
+            file + " - " + error.getClass().getSimpleName() + " " + error.getMessage()
+        ));
+    }
+}
+filesData.forEach(fileData -> System.out.printf("%s has size of %s bytes\n", fileData._1, fileData._2));
+failures.forEach(error -> System.out.println(error.getMessage()));
+```
+vs
+```java
+Tuple<List<Tuple<Path, Integer>>, List<Throwable>> results =
+    Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo"))) 
+        .getOrElse(Stream.empty()) 
+        .map(
+            file ->
+                Try(() -> Tuple(file, Files.readAllBytes(file).length))
+                    .recoverWith(error -> Failure(new IOException(
+                        file + " - " + error.getClass().getSimpleName() + " " + error.getMessage()
+                    )))
+        ) 
+        .collect(Try.partition());
+
+results._1.forEach(fileData -> System.out.printf("%s has size of %s bytes\n", fileData._1, fileData._2));
+results._2.forEach(error -> System.out.println(error.getMessage()));
+```
