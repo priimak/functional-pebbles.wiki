@@ -55,7 +55,8 @@ List<Integer> result = numbers.stream()
     ) 🅒
     .collect(Try.valuesCollector()); 🅓
 ```
-### Read all files in a directory and report their sizes and errors separately if unable to read
+
+## Read all files in a directory and report their sizes and errors separately if unable to read
 ```java
 List<Path> listOfFiles;
 try {
