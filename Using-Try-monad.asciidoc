@@ -23,7 +23,7 @@ int numThreads = Try(() -> System.getenv("NUM_THREADS")) 🅐
     .map(Integer::parseInt) 🅑
     .getOrElse(10); 🅒
 ```
-🅐 Returns `Try<String>`, actually always returns `Success(String)` even if string is `null`. 
+🅐 Returns `Try<String>`. Will return `Success(String)` even if string is `null`, however, can return ``Failure` is `SecurityException` is thrown due to security manager. 
 
 🅑 Calls `Integer.parseInt(...)` on string contained `Success(String)` generated in the previous line. Can either return `Success(Integer)` or `Failure(Throwable)` if failed to parse.
 
