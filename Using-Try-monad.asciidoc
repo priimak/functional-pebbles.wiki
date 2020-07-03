@@ -55,6 +55,13 @@ List<Integer> result = numbers.stream()
     ) 🅒
     .collect(Try.valuesCollector()); 🅓
 ```
+🅐 For each `num` which is a String we try to call `Integer.parseInt(...)`. This steps returns `Try<Integer>`.
+
+🅑 If step (a) above returned `Success(Integer)`, then nothing is done at this step. If, however, step (a) returned `Failure(NumberFormatException)`, then `recover(...)` is called, contained exception is ignored (this is expressed by variable `$`) and we try to parse the same `num` string as integer in base 16 (i.e. hex). This step also returns `Try<Integer>`.
+
+🅒 Operation `map(...)` returns stream of `Try<Integer>`.
+
+🅓 Using `Try.valuesCollector()` we collect only values contained in the `Success(Integer)` values in the stream into unmodifiable list.
 
 ## Read all files in a directory and report their sizes and errors separately if unable to read
 ```java
