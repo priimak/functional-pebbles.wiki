@@ -69,15 +69,21 @@ vs `Try` with _lifted_ functions.
 
 If you are using code like `Try(() -> Integer.parseInt(num))` more than once you may want to _lift_ this function into `String -> Try<Integer>` domain and reuse it like so
 ```java
-TryFunction<String, Integer> intParser = Try.lift(Integer::parseInt);
+TryFunction<String, Integer> intParser = Try.lift(Integer::parseInt); 🅐
 TryFunction<String, Integer> intParser16 = Try.lift(str -> Integer.parseInt(str, 16));
 
 List<Integer> result = numbers.stream()
     .map(num -> 
-            intParser.apply(num)
-                     .recoverWith($ -> intParser16.apply(num)))
+            intParser.apply(num) 🅑
+                     .recoverWith($ -> intParser16.apply(num))) 🅒
     .collect(Try.valuesCollector());
 ```
+
+🅐 _Lifting_ a function `Integer.parseInt(...)` produces `TryFunction<String, Integer>` which is the same as `Function<String, Try<Integer>>` except that `TryFunction` has a few additional methods `map(...)` and `flatMap(...)` to aid in function composition. The same thing happens right below where we lift function `Integer.parseInt(..., 16)`.
+ 
+🅑 Calling `intParser.apply(num)` produces `Try<Integer>`
+
+🅒 If previous step (b) fails, i.e. produces `Failure(error)` then we try to recover from it by trying to parse that number using base 16 (hex) parser `intParser16`. We have to use `recoverWith(...)` because lambda function inside (`intParser16.apply(...)`) produces `Try<Integer>`. In the example without lifted functions we used `recover(...)` function because there lambda function is simply a call to `Integer.parseInt(..., 16)` which produces int value or throws exception.
 
 ## Read all files in a directory and report their sizes and errors separately if unable to read
 ```java
