@@ -67,7 +67,7 @@ List<Integer> result = numbers.stream()
 
 vs `Try` with _lifted_ functions.
 
-If you are using code like `Try(() -> Integer.parseInt(num))` more than once you may want to _lift_ this function into `String -> Try<Integer>` domain and reuse it like so
+If you are using code like `Try\(() -> Integer.parseInt(num))` more than once you may want to _lift_ this function into `String -> Try<Integer>` domain and reuse it like so
 ```java
 TryFunction<String, Integer> intParser = Try.lift(Integer::parseInt); 🅐
 TryFunction<String, Integer> intParser16 = Try.lift(str -> Integer.parseInt(str, 16));
