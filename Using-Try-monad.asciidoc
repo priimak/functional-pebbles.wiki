@@ -110,12 +110,12 @@ failures.forEach(error -> System.out.println(error.getMessage()));
 ```
 vs
 ```java
-Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo"))) 
-    .getOrElse(Stream.empty()) 
+Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo"))) 🅐
+    .getOrElse(Stream.empty()) 🅑
     .map(file ->
-        Try(() -> Tuple(file, Files.readAllBytes(file).length))
+        Try(() -> Tuple(file, Files.readAllBytes(file).length)) 🅒
             .recoverWith(err -> Failure(new IOException(
-                file + " - " + err.getClass().getSimpleName() + " " + err.getMessage()
+                file + " - " + err.getClass().getSimpleName() + " " + err.getMessage() 🅓
             )))
     ) 
     .collect(Try.partition()) 
