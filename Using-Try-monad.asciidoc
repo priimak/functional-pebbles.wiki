@@ -126,3 +126,19 @@ Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo"))) 🅐
         errors -> errors.forEach(error -> System.out.println(error.getMessage())) 🅗
     );
 ```
+
+🅐 Returns `Try<List<Path>>`
+
+🅑 If previous step is a `Failure` then return empty steam, otherwise return `List<Path>`
+
+🅒 For each `Path` we map over that producing a `Try<Tuple<Path, Int>>` where second element in the tuple (`Int`) is a length of the file.
+
+🅓 If we failed to read bytes from for that file (perhaps we do not have permissions to read) then previous step would produce `Failure` containing `IOException`. That exception, however, will not contain name of the file for which read operation failed. Calling `recoverWith(...)` allows us to turn `Failure` into any specific new value. In this example we choose to convert into another `Failure` also with `IOException` but arguably better message.
+
+🅓 Input to collection is stream of `Try<Tuple<Path, Int>>`s. Collecting that using `Try.partition()` function returns `Tuple<List<Tuple<Path, Int>>, List<Throwable>>`, i.e. a tuple where first element is List<Tuple<Path, Int>>` and second is `List<Throwable>`. Thus all successful results are collected in the first element of the tuple and all failures in the second element.
+
+🅕 Method `forEach(...)` is called on the `Tuple<List<Tuple<Path, Int>>, List<Throwable>>`. It calls first consumer on the first element on the tuple and then consumer on the second element. 
+
+🅖 Process first element of the tuple which is a `List<Tuple<Path, Int>>` by printing file name and file size for which file.
+
+🅗 Process second element of the tuple which is a `List<Throwable>`, i.e. errors by printing out error messages.
