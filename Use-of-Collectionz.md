@@ -26,7 +26,7 @@ vs
 List<String> strings = Arrays.asList("a", "b", "c", "d", "e", "f");
 
 List<String> evenStrings = zipWithIndex(strings) 🅐
-    .filter(ei -> ei._2 % 2 == 0)
+    .filter(ei -> ei._2 % 2 == 0) 🅑
     .map(Tuple::left) 🅒
     .collect(Collectors.toList()); 🅓
 
