@@ -1,4 +1,4 @@
-Example below show practical examples of using `Try` monad class. Each title is a definition of the task. First we present Java idiomatic solution and then alternative that uses code from functional-pebbles library. 
+Code below show practical examples of using `Try` monad class. Each title is a definition of the task. First we present Java idiomatic solution and then alternative that uses code from _functional-pebbles_ library. 
 
 In the examples below assume following imports
 ```java
@@ -118,11 +118,11 @@ Try(() -> Files.list(Paths.get("/home/priimak/tmp/foo"))) 🅐
                 file + " - " + err.getClass().getSimpleName() + " " + err.getMessage() 🅓
             )))
     ) 
-    .collect(Try.partition()) 
-    .forEach(
-        filesResults -> filesResults.forEach(
+    .collect(Try.partition()) 🅔
+    .forEach( 🅕
+        filesResults -> filesResults.forEach( 🅖
             fileData -> System.out.printf("%s has size of %s bytes\n", fileData._1, fileData._2)
         ),
-        errors -> errors.forEach(error -> System.out.println(error.getMessage()))
+        errors -> errors.forEach(error -> System.out.println(error.getMessage())) 🅗
     );
 ```
