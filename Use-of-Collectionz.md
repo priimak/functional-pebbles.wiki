@@ -25,10 +25,10 @@ vs
 ```java
 List<String> strings = Arrays.asList("a", "b", "c", "d", "e", "f");
 
-List<String> evenStrings = zipWithIndex(strings)
+List<String> evenStrings = zipWithIndex(strings) 🅐
     .filter(ei -> ei._2 % 2 == 0)
-    .map(Tuple::left)
-    .collect(Collectors.toList());
+    .map(Tuple::left) 🅒
+    .collect(Collectors.toList()); 🅓
 
 List<String> oddStrings = zipWithIndex(strings)
     .filter(ei -> ei._2 % 2 != 0)
