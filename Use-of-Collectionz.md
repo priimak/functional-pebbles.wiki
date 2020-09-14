@@ -35,3 +35,13 @@ List<String> oddStrings = zipWithIndex(strings)
     .map(Tuple::left)
     .collect(Collectors.toList());
 ```
+
+🅐 Given a list of Strings returns steam of Tuples. Where first element of the tuple is a value from the input list and second element is index starting from 0.
+
+🅑 Allow only elements/tuples `ei` in the stream if second element of each tuple is divisible by 2, i.e allow only even elements.
+
+🅒 Extract first (a.k.a left) element of each tuple that went past filter.
+
+🅓 Collect all string elements from the original list that are at even position in the list int a list.
+
+Similar operation is repeated below except we a filtering/allowing only odd elements.
