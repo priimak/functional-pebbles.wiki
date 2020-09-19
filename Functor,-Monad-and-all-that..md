@@ -57,4 +57,14 @@ Applicative is a Functor that in addition to function `map(...)` has following t
 * **pure: A &rArr; F&lang;A&rang;**
 * **ap: F&lang;A&rArr;B&rang; &rArr; F&lang;A&rang; &rArr; F&lang;B&rang;**
 
-The first function we know and it simply a constructor. The second one is what makes this functor and applicative. As name of the function suggests `ap(...)` it applies function `A->B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`.
+The first function we know and it simply a constructor. The second one is what makes this functor and applicative. As name of the function suggests `ap(...)` it applies function `A->B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
+
+Lets see an example where such things might naturally happen in the code. Let imagine that we have database of employees. A function
+```java
+Optional<Double> getSalary(String employeeId)
+```
+returns salary of the employee identified it his or her id. If such employee does not exist in the database then returned value is `None` (or `Optional.empty()`. Another function
+```java
+Optional<Double> percentBonus(String departmentId)
+```
+returns percentage of the employee salary that is used to compute his bonus. This percentage is linked to the id of the department where that employee works. This function likewise might return `Optional.empty()` is such department does not exist.
