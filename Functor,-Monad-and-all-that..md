@@ -26,4 +26,28 @@ List<String> result = List.of(1, 2, 3).map(x -> "x = " + x)
 
 Here `map(...)` is written in _infix_ position but it does have the same two arguments, `List<Integer>` to the left of itself and function `Integer -> String` and it produces `List<String>`.
 
-Likewise `Optional` and `Try` types together with their functions make them functors.
+For lists meaning of the function `map(...)` is quite obvious. It _maps_ each element in a list to a new element in some other list. For `Optional` this could be a bit trickier. Let try to imagine what that cold be. 
+
+In Java when looking at a newly constructed `Optional` it is not immediately obvious it is a really a thing of two possible types. If `Optional<Integer>` contains an integer then it really could be `new Some<Integer>(...)` and if it does not contain anything that it could be `new Nothing<Integer>()`. The actual implementation can be different but conceptually it is exactly what that is. Conceptually `map(...)` function for `Optional` can be written as 
+
+```java
+interface Optional<A> {
+    <B> Optional<B> map(Function<A, B> f)
+}
+
+class Some<A> implements Optional<A> {
+    A value;
+    <B> Optional<B> map(Function<A, B> f) {
+       return f.apply(value);
+    }
+}
+
+class None<A> implements Optional<A> {
+    <B> Optional<B> map(Function<A, B> f) {
+       return new None<B>();
+    }
+}
+
+```
+
+ Likewise `Optional` and `Try` types together with their functions make them functors.
