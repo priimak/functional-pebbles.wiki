@@ -15,8 +15,8 @@ Once lifted into any given effect we discover that there are common patterns of 
 ## Functor
 
 Functor is:
-* `F<A>` - effectful type
-* Method `map: F<A> -> (A -> B) -> F<B>`
+* **F&lang;A&rang;** - effectful type
+* Method **map: F&lang;A&rang; ⇒ (A ⇒ B) ⇒ F&lang;B&rang;**
 
 Java `List<A>` is a functor. Indeed you can write 
 
@@ -49,6 +49,6 @@ class None<A> implements Optional<A> {
 }
 ```
 
-Type `Try` provided by the functional-pebbels library is also a functor.
+Type `Try` provided by the functional-pebbels library is also a functor as it contains method [map(...)](https://javadoc.io/static/xyz.devfortress.functional.pebbles/functional-pebbles-core/1.0.0/xyz/devfortress/functional/pebbles/Try.html#map(xyz.devfortress.functional.pebbles.ThrowingFunction)).
 
 ## Applicative
