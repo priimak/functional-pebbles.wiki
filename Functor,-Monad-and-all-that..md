@@ -51,4 +51,10 @@ class None<A> implements Optional<A> {
 
 Type `Try` provided by the functional-pebbels library is also a functor as it contains method [map(...)](https://javadoc.io/static/xyz.devfortress.functional.pebbles/functional-pebbles-core/1.0.0/xyz/devfortress/functional/pebbles/Try.html#map(xyz.devfortress.functional.pebbles.ThrowingFunction)).
 
-## Applicative
+## Applicative Functor
+
+Applicative is a Functor that in addition to function `map(...)` has following two functions
+* **pure: A &rArr; F&lang;A&rang;**
+* **ap: F&lang;A&rArr;B&rang; &rArr; F&lang;A&rang; &rArr; F&lang;B&rang;**
+
+The first function we know and it simply a constructor. The second one is what makes this functor and applicative. As name of the function suggests `ap(...)` it applies function `A->B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`.
