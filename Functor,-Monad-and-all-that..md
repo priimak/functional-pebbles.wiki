@@ -65,6 +65,16 @@ Optional<Double> getSalary(String employeeId)
 ```
 returns salary of the employee identified it his or her id. If such employee does not exist in the database then returned value is `None` (or `Optional.empty()`. Another function
 ```java
-Optional<Double> percentBonus(String departmentId)
+Optional<Double> getPercentBonus(String departmentId)
 ```
-returns percentage of the employee salary that is used to compute his bonus. This percentage is linked to the id of the department where that employee works. This function likewise might return `Optional.empty()` is such department does not exist.
+returns percentage of the employee salary that is used to compute his bonus. This percentage is linked to the id of the department where that employee works. This function likewise might return `Optional.empty()` if such department does not exist. Given these two values
+```java
+Optional<Double> salary = getSalaray(...);
+Optional<Double> percentBonus = getPercentBonus(...);
+```
+If `Optional` was applicative we could compute the actual bonus amount like so
+```java
+Optional<Function<Double, Double>> bonusPayoutFunction = 
+    s.map(salaryAmount -> (Function<Double, Double>) bonusPercent -> salaryAmount * bonusPercent);
+bonusPayoutFunction.ap(percentBonus)
+```
