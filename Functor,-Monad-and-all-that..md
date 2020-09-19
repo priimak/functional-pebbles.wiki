@@ -24,7 +24,7 @@ Java `List<A>` is a functor. Indeed you can write
 List<String> result = List.of(1, 2, 3).map(x -> "x = " + x)
 ```
 
-Here `map(...)` is written in _infix_ position but it does have the same two arguments, `List<Integer>` to the left of itself and function `Integer -> String` and it produces `List<String>`.
+Here `map(...)` is written in _infix_ position but it does have the same two arguments, `List<Integer>` to the left of itself and function `Integer -> String` on the right. Its application produces `List<String>`.
 
 For lists meaning of the function `map(...)` is quite obvious. It _maps_ each element in a list to a new element in some other list. For `Optional` this could be a bit trickier. Let try to imagine what that cold be. 
 
@@ -47,7 +47,8 @@ class None<A> implements Optional<A> {
        return new None<B>();
     }
 }
-
 ```
 
- Likewise `Optional` and `Try` types together with their functions make them functors.
+Type `Try` provided by the functional-pebbels library is also a functor.
+
+## Applicative
