@@ -1,0 +1,29 @@
+## Introduction
+
+The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now huge number of tutorial are available online devoted to just this topic. What follows another take on that.
+
+## Effectful Values
+
+Consider an object of type `List<String>` or `Optional<Integer>` and so on. The second example can be read as `Optional` of `Interger`. In general `F<A>` read as `F` of `A`. So inside of such an object might be something of type `A` and then something else, something that is no `A`. That something, `F` minus `A` is known as an _effect_. And value of such type is an _effectful value_. It can be difficult sometime to ping down what that something else is but it is clearly there. 
+
+For `List<String>` that something is a structure in which stings are arranged inside, i.e. a list with and index and a host of methods to manipulate and inspect what is inside. Notice that `List<String>` might not actually contain any elements inside, no string, i.e. that is an empty list and yet designation `<String>` still has meaning because that something which is not a string is still there with ability to hold strings. 
+
+Similarly for `Optional<Integer>` that something else is even more abstract and it is the _optionality_ of the integer value. Variable of such type can contain the integer wrapped inside of `Optional` or nothing. An instance of such type can be created by calling `Optional.of(...)` or `Optional.ofNullable(...)`. In the classical Category theory `Optional.of(...)` is a function known as `pure: A -> Optional<A>`. This function takes an object of type `A` and lifts it up into effectful world of `Optional` effect. For list `pure(...)` function is simply a constructor.
+
+Once lifted into any given effect we discover that there are common patterns of changing one effectful value into another, often of the same type. These patterns distilled to they abstract core are what is know as Functors, Applicatives, Monads and so. In Java because of lack of support for Higher Kinded Types they cannot be expressed as common independent traits (or interfaces) and have always be attached to a specific `F<A>` type.
+
+## Functor
+
+Functor is:
+* `F<A>` - effectful type
+* Method `map: (F<A>, A -> B) -> F<B>`
+
+Java `List<A>` is a functor. Indeed you can write 
+
+```java
+List<String> result = List.of(1, 2, 3).map(x -> "x = " + x)
+```
+
+Here `map(...)` is written in _infix_ position but it does have the same two arguments, `List<Integer>` to the left of itself and function `Integer -> String` and it produces `List<String>`.
+
+Likewise `Optional` and `Try` types together with their functions make them functors.
