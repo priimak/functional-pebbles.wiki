@@ -16,7 +16,7 @@ Once lifted into any given effect we discover that there are common patterns of 
 
 Functor is:
 * `F<A>` - effectful type
-* Method `map: (F<A>, A -> B) -> F<B>`
+* Method `map: F<A> -> (A -> B) -> F<B>`
 
 Java `List<A>` is a functor. Indeed you can write 
 
