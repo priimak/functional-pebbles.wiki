@@ -109,3 +109,6 @@ Likewise we can define `ap(...)` through `zip(...)`.
     return zip(ff, fa).map(f_a -> f_a._1.apply(f_a._2));
 }
 ```
+
+## Monad
+Monads are Functors with additional method `flatMap(...)`.
