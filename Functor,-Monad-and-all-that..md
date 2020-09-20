@@ -104,3 +104,8 @@ For example it is reasonable to have such function for two `Optional` values `Op
 }
 ```
 Likewise we can define `ap(...)` through `zip(...)`.
+```java
+<A, B> F<B> ap2(F<Function<A, B>> ff, F<A> fa) {
+    return zip(ff, fa).map(f_a -> f_a._1.apply(f_a._2));
+}
+```
