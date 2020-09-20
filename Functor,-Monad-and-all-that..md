@@ -20,9 +20,9 @@ Functor is:
 
 With two laws for the `map(...)` function.
 * `map(fa, id) = fa`, where `id` is identity function. This is known as _identity morphism law_.
-* `map(fa, f ∘ g) = map(map(fa, f), g)`. This is known as _preservation of composition of morphisms_.
+* `map(fa, f ∘ g) = map(map(fa, g), f)`. This is known as _preservation of composition of morphisms_.
 
-Where `∘` is a function composition. If `f: A -> B` and `g: B -> C` then `f ∘ g: A -> C` and `f ∘ g = x => g(f(x))`.
+Where `∘` is a function composition. If `f: B -> C` and `g: A -> B` then `f ∘ g: A -> C` and `f ∘ g = x => g(f(x))`.
 
 Java `List<A>` is a functor. Indeed you can write 
 
@@ -66,7 +66,8 @@ Applicative is a Functor that in addition to function `map(...)` has following t
 With four laws:
 * `ap(id, fa) = fa` - applying identity function is itself an identity operation.
 * `ap(pure(f), pure(x)) = pure(f(x))` - homomorphism law.
-* `ap(f, pure(x)) = ap(g -> g(x), f)` - interchange law.
+* `ap(f, pure(x)) = ap(pure(g -> g(x)), f)` - interchange law.
+* `ap(ap(ap(pure(∘), u) v) w) = ap(u, ap(v, w))` - composition law.
 
 The first function we know and it simply a constructor. The second one is what makes this functor and applicative. As name of the function suggests `ap(...)` it applies function `A->B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
 
