@@ -22,7 +22,7 @@ With two laws for the `map(...)` function.
 * `map(fa, id) = fa`, where `id` is identity function. This is known as _identity morphism law_.
 * `map(fa, f ∘ g) = map(map(fa, g), f)`. This is known as _preservation of composition of morphisms_.
 
-Where `∘` is a function composition. If `f: B -> C` and `g: A -> B` then `f ∘ g: A -> C` and `f ∘ g = x => g(f(x))`.
+Where `∘` is a function composition. If `f: B -> C` and `g: A -> B` then `f ∘ g: A -> C` and `f ∘ g = x => f(g(x))`.
 
 Java `List<A>` is a functor. Indeed you can write 
 
