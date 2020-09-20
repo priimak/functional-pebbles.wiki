@@ -91,7 +91,7 @@ interface Applicative<A> {
         return ap(pure(f))
     }
 ```
-Hence every Applicative is also a Functor.
+Hence _every Applicative is also a Functor_.
 
 Applicative sometimes defined in term of another function `zip(...)` that combines two applicatives into one applicative of tuple of values.
 
