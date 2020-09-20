@@ -99,7 +99,8 @@ Applicative sometimes defined in term of another function `zip(...)` that combin
 
 For example it is reasonable to have such function for two `Optional` values `Optional<A>` and `Optional<B>`. If any of these two `Optional` are empty then result is also an empty `Optional`, otherwise is `Optional` containing the tuple. Function `zip(...)` can be implemented through `ap(...)`
 ```java
-<A, B> Optional<Tuple<A, B>> zip(Optional<A> fa, Optional<B> fb) {
+<A, B> F<Tuple<A, B>> zip(F<A> fa, F<B> fb) {
     return ap(fa.map(a -> (Function<B, Tuple<A, B>>) b -> Tuple(a, b)), fb);
 }
 ```
+Likewise we can define `ap(...)` through `zip(...)`.
