@@ -63,6 +63,11 @@ Applicative is a Functor that in addition to function `map(...)` has following t
 * **pure: A &rArr; F&lang;A&rang;**
 * **ap: F&lang;A&rArr;B&rang; &rArr; F&lang;A&rang; &rArr; F&lang;B&rang;**
 
+With four laws:
+* `ap(id, fa) = fa` - applying identity function is itself an identity operation.
+* `ap(pure(f), pure(x)) = pure(f(x))` - homomorphism law.
+* `ap(f, pure(x)) = ap(g -> g(x), f)` - interchange law.
+
 The first function we know and it simply a constructor. The second one is what makes this functor and applicative. As name of the function suggests `ap(...)` it applies function `A->B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
 
 Lets see an example where such things might naturally happen in the code. Let imagine that we have database of employees. A function
