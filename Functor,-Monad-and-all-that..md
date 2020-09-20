@@ -1,6 +1,6 @@
 ## Introduction
 
-The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now huge number of tutorial are available online devoted to just this topic. What follows another take on that.
+The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now huge number of tutorial are available online devoted to just this topic. What follows is another take on that. Note that code in the text below is often written in Java-like pseudo-code. The reason for that is absence of Higher Kinded Types (HKT) in Java that would allow express ideas presented in the text in valid code.
 
 ## Effectful Values
 
@@ -105,7 +105,7 @@ For example it is reasonable to have such function for two `Optional` values `Op
 ```
 Likewise we can define `ap(...)` through `zip(...)`.
 ```java
-<A, B> F<B> ap2(F<Function<A, B>> ff, F<A> fa) {
+<A, B> F<B> ap(F<Function<A, B>> ff, F<A> fa) {
     return zip(ff, fa).map(f_a -> f_a._1.apply(f_a._2));
 }
 ```
