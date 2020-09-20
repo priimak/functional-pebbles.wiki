@@ -18,6 +18,12 @@ Functor is:
 * **F&lang;A&rang;** - effectful type
 * Method **map: F&lang;A&rang; ⇒ (A ⇒ B) ⇒ F&lang;B&rang;**
 
+With two laws for the `map(...)` function.
+* `map(fa, id) = fa`, where `id` is identity function. This is known as _identity morphism law_.
+* `map(fa, f ◯ g) = map(map(fa, f), g)`. This is known as _preservation of composition of morphisms_.
+
+Where ◯ is a function composition. If `f: A -> B` and `g: B -> C` then `f ◯ g: A -> C` and `f ◯ g = x => g(f(x))`.
+
 Java `List<A>` is a functor. Indeed you can write 
 
 ```java
