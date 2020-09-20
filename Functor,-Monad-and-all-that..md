@@ -78,3 +78,23 @@ Optional<Function<Double, Double>> bonusPayoutFunction =
     s.map(salaryAmount -> (Function<Double, Double>) bonusPercent -> salaryAmount * bonusPercent);
 bonusPayoutFunction.ap(percentBonus)
 ```
+Alas, such function does not exist in `Optional`. We will see in a minute, however, that it is not really needed.
+
+Note that if functor is Applicative it is also a regular Functor because `map(F<A>, A -> B)` can be defined in through `ap(...)` function.
+```java
+interface Applicative<A> {
+    static <T> Applicative<T> pure(T a) { ... }
+
+    <B> Applicative<B> ap(Applicative<Function<A, B>> ff);
+
+    <B> Applicative<B> map(Function<A, B> f) {
+        return ap(pure(f))
+    }
+```
+Hence every Applicative is also a Functor.
+
+Applicative sometimes defined in term of another function `zip(...)` that combines two applicatives into one applicative of tuple of values.
+
+**zip: F&lang;A&rang; &rArr; F&lang;B&rang; &rArr; F&lang;(A, B)&rang;**
+
+For example it is reasonable to have such function for two `Optional` values `Optional<A>` and `Optional<B>`. If any of these two `Optional` are empty then result is also an empty `Optional`. Otherwise is `Optional<Tuple<A, B>>`
