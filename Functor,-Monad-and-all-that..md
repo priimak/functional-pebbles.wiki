@@ -95,6 +95,6 @@ Hence _every Applicative is also a Functor_.
 
 Applicative sometimes defined in term of another function `zip(...)` that combines two applicatives into one applicative of tuple of values.
 
-**zip: F&lang;A&rang; &rArr; F&lang;B&rang; &rArr; F&lang;(A, B)&rang;**
+**zip: F&lang;A&rang; &rArr; F&lang;B&rang; &rArr; F&lang;Tuple&lang;A, B&rang;&rang;**
 
 For example it is reasonable to have such function for two `Optional` values `Optional<A>` and `Optional<B>`. If any of these two `Optional` are empty then result is also an empty `Optional`. Otherwise is `Optional<Tuple<A, B>>`
