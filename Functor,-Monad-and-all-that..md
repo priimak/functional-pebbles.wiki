@@ -124,3 +124,5 @@ Likewise we can define `ap(...)` through `zip(...)`.
 
 ## Monad
 Monads are Functors with additional method `flatMap(...)`.
+
+* **flatMap: F&lang;A&rang; &rArr; (A &rArr; F&lang;B&rang;) &rArr; F&lang;B&rang;**
