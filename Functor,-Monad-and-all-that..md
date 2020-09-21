@@ -64,7 +64,7 @@ Applicative is a Functor that in addition to function `map(...)` has following t
 * **ap: F&lang;A&rArr;B&rang; &rArr; F&lang;A&rang; &rArr; F&lang;B&rang;**
 
 With four laws:
-* `ap(id, fa) = fa` - applying identity function is itself an identity operation.
+* `ap(pure(id), fa) = fa` - applying identity function is itself an identity operation.
 * `ap(pure(f), pure(x)) = pure(f(x))` - homomorphism law.
 * `ap(f, pure(x)) = ap(pure(g -> g(x)), f)` - interchange law.
 * `ap(ap(ap(pure(∘), u) v) w) = ap(u, ap(v, w))` - composition law.
