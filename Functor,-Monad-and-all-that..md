@@ -128,4 +128,4 @@ Monads are Functors with additional method `flatMap(...)`.
 * **flatMap: F&lang;A&rang; &rArr; (A &rArr; F&lang;B&rang;) &rArr; F&lang;B&rang;**
 
 ## Refrences
-* [Talk: Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
+1. Talk: [Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
