@@ -164,5 +164,6 @@ error: > expected
 What this refers to is that type arguments in interface signature can refer only to a concrete type and not a type that yet to be constructed, which is what that `T<A>` refers to. That is what Higher Kinded Types refer to, i.e. an ability to define some behavior on not fully defined types. And when such types becomes fully defined that happens through the type constructor. Hence in Java patterns of functors, applicatives and monads cannot be extracted into a common interface (i.e. type).
 
 ## Refrences
-1. Talk: [Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
+1. [Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
 2. [Algebraic Data Types in Scala](https://medium.com/@shannonbarnes_85491/algebraic-data-types-in-scala-701f3227fe91)
+3. [Intro to Higher Kinded Types in Haskell](https://medium.com/@patxi/intro-to-higher-kinded-types-in-haskell-df6b719e7a69)
