@@ -131,6 +131,25 @@ Monads are Functors with additional method `flatMap(...)`.
 
 * **flatMap: F&lang;A&rang; &rArr; (A &rArr; F&lang;B&rang;) &rArr; F&lang;B&rang;**
 
+## HKT limit in Java
+
+These functions that we just discussed `map(...)`, `ap(...)` and `flatMap(...)` cannot be expressed in java in common interface or class that concrete implementations would extend or inherit. The reason for that is absence of support for Higher Kinded Types in Java. Let's imagine what that would like and that will make immediately obvious why that cannot be done in Java. For example we could define a Functor like so
+```java
+interface Functor<T> {
+    <A, B> T<B> map(Function<A, B> f);
+}
+```
+Compiler will immediately complain about function `map(...)` returning `T<B>` with following error message
+```
+error: unexpected type
+        <A, B> T<B> map(Function<A, B> f);
+               ^
+  required: class
+  found:    type parameter T
+  where T is a type-variable:
+    T extends Object declared in interface Functor
+```
+
 ## Refrences
 1. Talk: [Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
 2. [Algebraic Data Types in Scala](https://medium.com/@shannonbarnes_85491/algebraic-data-types-in-scala-701f3227fe91)
