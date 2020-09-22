@@ -14,6 +14,12 @@ Once lifted into any given effect we discover that there are common patterns of 
 
 Another way of thinking about effects is in terms of computations that can be performed on effectful values. Thus effects become manifest through application of specific functions (_effectful compuations_ so to speak). When we look below at methods `map(...)`, `ap(...)` and `flatMap(...)` depending a particular effect type they will have a different behavior specific to that type and an effect hidden in that type.
 
+## Examples of types encoding effects.
+
+**List&lang;T&rang;**
+**Optional&lang;T&rang;** 
+**Try&lang;T&rang;**
+
 ## Functor
 
 Functor is:
