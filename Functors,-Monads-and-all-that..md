@@ -8,7 +8,7 @@ Note that code in the text below is often written in Java-like pseudo-code. The 
 
 ## Effectful Values
 
-Consider an object of type `List<String>` or `Optional<Integer>` and so on. The second example can be read as `Optional` of `Interger`. In general `F<A>` read as `F` of `A`. So inside of such an object might be something of type `A` and then something else, something that is not `A`. That something, `F` minus `A` is known as an _effect_. Value of such type is known as _effectful value_. It can be difficult sometimes to ping down what that something else is but it is clearly there. 
+Consider an object of type `List<String>` or `Optional<Integer>` and so on. The second example can be read as `Optional` of `Interger`. In general `F<A>` read as `F` of `A`. Inside of such object might be something of type `A` and then something else, which is not `A`. That something, `F` minus `A` is known as an _effect_. Value of such type is known as _effectful value_. It can be difficult sometimes to ping down what that something else is but it is clearly there. 
 
 For `List<String>` that something is a structure in which stings are arranged inside, i.e. a list with an index and a host of methods to manipulate and inspect what is inside. Notice that `List<String>` might not actually contain any elements inside, i.e. that is an empty list and yet designation `<String>` still has meaning because that something which is not a string is still there with ability to hold strings. 
 
