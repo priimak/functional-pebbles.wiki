@@ -100,7 +100,7 @@ Optional<Function<Double, Double>> bonusPayoutFunction =
     s.map(salaryAmount -> (Function<Double, Double>) bonusPercent -> salaryAmount * bonusPercent);
 bonusPayoutFunction.ap(percentBonus)
 ```
-Alas, such function does not exist in `Optional`. We will see in a minute, however, that it is not really needed.
+Alas, such function does not exist in `Optional`, however, it is a monad and as we will see in a minute that `ap(...)` can be implemented in terms of monadic function `flatMap(...)`.
 
 Note that if functor is Applicative it is also a regular Functor because `map(F<A>, A -> B)` can be defined in through `ap(...)` function.
 ```java
