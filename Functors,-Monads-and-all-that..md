@@ -1,6 +1,10 @@
 ## Introduction
 
-The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now a huge number of tutorials are available online devoted to just this topic. What follows is another take on that. Note that code in the text below is often written in Java-like pseudo-code. The reason for that is absence of Higher Kinded Types (HKT) in Java that would allow express ideas presented in the text in valid code.
+The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now a huge number of tutorials are available online devoted to just this topic. What follows is another take on that done for the following two reasons. First is to explain to others what monads and associated functions and datatypes are. Second to explain the same to myself to have a clear picture on this topic in my own minds eye. 
+
+First we look at what are the so called _effectful_ values and types. Then we look at functions that operated upon effectul values _functors_, _applicatives_ and _monad_ in this order, each following one is a refinement of the previous one.
+
+Note that code in the text below is often written in Java-like pseudo-code. The reason for that is absence of Higher Kinded Types (HKT) in Java that would allow express ideas presented in the text in valid code.
 
 ## Effectful Values
 
