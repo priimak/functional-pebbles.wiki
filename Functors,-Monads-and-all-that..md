@@ -18,7 +18,9 @@ Once lifted into any given effect we discover that there are common patterns of 
 
 Another way of thinking about effects is in terms of computations that can be performed on effectful values. Thus effects become manifest through application of specific functions (_effectful compuations_ so to speak). When we look below at methods `map(...)`, `ap(...)` and `flatMap(...)` depending a particular effect type they will have a different behavior specific to that type and an effect hidden in that type. 
 
-There are at least two effect encoding types in standard Java API. They are `List<T>` and `Optional<T>`. Library functional-pebbels introduces another one `Try<T>`. Once value or values of type `<T>` is put inside of one these objects it can be taken out and brought back to the usual imperative programming world, for example for `Optional<T>` and `Try<T>`  you can call method `get()` to do so. If, however, we restrict ourselves to functions such as `map(...)` or `flatMap(...)` and so on that are discussed below, then our program lives in the world of effective computations. And for different types meaning of these functions (`map(...)` etc.) varies and that meaning is how different effects express themselves.
+There are at least two effect encoding types in standard Java API. They are `List<T>` and `Optional<T>`. Library functional-pebbels introduces another one `Try<T>`. Once value or values of type `<T>` is put inside of one these objects it can be taken out and brought back to the usual imperative programming world, for example for `Optional<T>` and `Try<T>`  you can call method `get()` to do so. If, however, we restrict ourselves to functions return effectful values such as `map(...)` or `flatMap(...)` and so on that are discussed below, then our program lives in the world of effective computations. And for different types meaning of these functions (`map(...)` etc.) varies and that meaning is how different effects express themselves.
+
+
 
 ## Functor
 
