@@ -92,18 +92,18 @@ Optional<Double> getPercentBonus(String departmentId)
 ```
 returns percentage of the employee salary that is used to compute his bonus. This percentage is linked to the id of the department where that employee works. This function likewise might return `Optional.empty()` if such department does not exist. Given these two values
 ```java
-Optional<Double> salary = getSalaray(...);
+Optional<Double> salary = getSalary(...);
 Optional<Double> percentBonus = getPercentBonus(...);
 ```
 If `Optional` was applicative we could compute the actual bonus amount like so
 ```java
 Optional<Function<Double, Double>> bonusPayoutFunction = 
-    s.map(salaryAmount -> (Function<Double, Double>) bonusPercent -> salaryAmount * bonusPercent);
+    salary.map(salaryAmount -> (Function<Double, Double>) bonusPercent -> salaryAmount * bonusPercent);
 bonusPayoutFunction.ap(percentBonus)
 ```
-Alas, such function does not exist in `Optional`, however, it is a monad and as we will see in a minute that `ap(...)` can be implemented in terms of monadic function `flatMap(...)`.
+Alas, such function does not exist in `Optional`. Nevertheless since `Optional` is a monad function `ap(...)` can be implemented in terms of monadic function `flatMap(...)`.
 
-Note that if functor is Applicative it is also a regular Functor because `map(F<A>, A -> B)` can be defined in through `ap(...)` function.
+Note also that if functor is Applicative it is also a regular Functor because `map(F<A>, A -> B)` can be defined in through `ap(...)` function.
 ```java
 interface Applicative<A> {
     static <T> Applicative<T> pure(T a) { ... }
