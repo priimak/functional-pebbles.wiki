@@ -65,7 +65,26 @@ class None<A> implements Optional<A> {
 }
 ```
 
-Type `Try` provided by the functional-pebbels library is also a functor as it contains method [map(...)](https://javadoc.io/static/xyz.devfortress.functional.pebbles/functional-pebbles-core/1.0.0/xyz/devfortress/functional/pebbles/Try.html#map(xyz.devfortress.functional.pebbles.ThrowingFunction)).
+Type `Try` provided by the functional-pebbels library is also a functor as it contains method [map(...)](https://javadoc.io/static/xyz.devfortress.functional.pebbles/functional-pebbles-core/1.0.0/xyz/devfortress/functional/pebbles/Try.html#map(xyz.devfortress.functional.pebbles.ThrowingFunction)). It is an effectful type with effect being the error, object of type `Throwable`. Thus `Try<A>` contains either value of type `A` or an error. Let spell it out in abbreviated form
+```java
+abstract class Try<A> {
+    public abstract <B> Try<B> map(Function<A, B> f);
+}
+
+final class Success<A> extends Try<A> {
+    final A a;
+    public abstract <B> Try<B> map(Function<A, B> f) {
+        return Success<>(f.apply(a));
+    }
+}
+
+final class Failure<A> extends Try<A> {
+    final Throwable error;
+    public abstract <B> Try<B> map(Function<A, B> f) {
+        return (Try<B>) this;
+    }
+}
+```
 
 ## Applicative Functor
 
