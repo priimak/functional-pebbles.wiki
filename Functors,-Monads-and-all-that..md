@@ -32,7 +32,7 @@ With two laws for the `map(...)` function.
 * `map(fa, id) = fa`, where `id` is identity function. This is known as _identity morphism law_.
 * `map(fa, f ∘ g) = map(map(fa, g), f)`. This is known as _preservation of composition of morphisms_.
 
-Where `∘` is a function composition. If `f: B ⟶ C` and `g: A ⟶ B` then `f ∘ g: A ⟶ C` and `f ∘ g = λx ⟶ f(g(x))`.
+Where `∘` is a function composition. If `f: B ⟶ C` and `g: A ⟶ B` then `f ∘ g: A ⟶ C` and `f ∘ g = λ.x ⟶ f(g(x))`.
 
 Java `List<A>` is a functor. Indeed you can write 
 
@@ -77,10 +77,22 @@ Applicative is a Functor that in addition to function `map(...)` has following t
 With four laws:
 * `ap(pure(id), fa) = fa` - applying identity function is itself an identity operation.
 * `ap(pure(f), pure(x)) = pure(f(x))` - homomorphism law.
-* `ap(f, pure(x)) = ap(pure(g ⟶ g(x)), f)` - interchange law.
+* `ap(f, pure(x)) = ap(pure(λ.g ⟶ g(x)), f)` - interchange law.
 * `ap(ap(ap(pure(∘), u) v) w) = ap(u, ap(v, w))` - composition law.
 
 The first function `pure(...)` we know and it is simply a constructor. The second one `ap(...)` is what makes this an applicative. The reason that it is a functor is because function `map(...)` that defines functor can be implemented through use of `app(...)`. As name of the function suggests `ap(...)` it applies function `A ⟶ B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
+
+Like for functors these laws are just simple manifestations of `ap(...)` function signature. Simply looking at the signature there is almost no other way to write these laws except the way they are written above. Lets look at them one by one to see that it is so.
+
+```
+ap(pure(id), fa)
+```
+`id` is an identify function `λ.x ⟶ x`. Hence from signature it follows **ap: F&lang;A ⟶ A&rang; ⟶ F&lang;A&rang; ⟶ F&lang;A&rang;** and since `id` simply returns its argument the only way to produce `F<A>` as a result is simply return second argument to the `ap(...)` function, which is `fa`.
+
+```
+ap(pure(f), pure(x))
+```
+Let say `x` is a value of type `A`. Then `pure(x)` makes `F<A>`. Function `f` maps values form type `A` to some type `B`. Therefore result of above expression is value of type `F<B>`. The only way to produce is such value is to apply `f` to `x` (i.e. `f(x)`) and lift result to `F<B>` by calling `pure(...)`, i.e. `pure(f(x))`. 
 
 Lets see an example where such things might naturally happen in the code. Let imagine that we have database of employees. A function
 ```java
