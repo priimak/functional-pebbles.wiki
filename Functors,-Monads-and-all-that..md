@@ -151,6 +151,7 @@ interface Applicative<A> {
 ```
 Hence _every Applicative is also a Functor_.
 
+#### Alternative form for Applicative
 Applicative sometimes defined in term of another function `zip(...)` that combines two applicatives into one applicative of tuple of values.
 
 **zip: F&lang;A&rang; &rArr; F&lang;B&rang; &rArr; F&lang;Tuple&lang;A, B&rang;&rang;**
