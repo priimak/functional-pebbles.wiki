@@ -52,16 +52,16 @@ abstract class Try<A> {
     public abstract <B> Try<B> map(Function<A, B> f);
 }
 
-final class Success<A> extends Try<A> {
-    final A a;
-    public abstract <B> Try<B> map(Function<A, B> f) {
+class Success<A> extends Try<A> {
+    A a;
+    public <B> Try<B> map(Function<A, B> f) {
         return Success<>(f.apply(a));
     }
 }
 
-final class Failure<A> extends Try<A> {
-    final Throwable error;
-    public abstract <B> Try<B> map(Function<A, B> f) {
+class Failure<A> extends Try<A> {
+    Throwable error;
+    public <B> Try<B> map(Function<A, B> f) {
         return (Try<B>) this;
     }
 }
