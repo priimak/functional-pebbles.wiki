@@ -133,13 +133,18 @@ Likewise we can define `ap(...)` through `zip(...)`.
 ```
 
 ## Monad
-Monads are Functors with additional method `flatMap(...)`.
+Monads are Applicative Functors with additional method `flatMap(...)`.
 
 * **flatMap: F&lang;A&rang; &rArr; (A &rArr; F&lang;B&rang;) &rArr; F&lang;B&rang;**
 
+And three laws
+* `flatMap(pure(x), f) = f(x)` - left identity
+* `flatMap(m, pure) = m` - right identity
+* `flatMap(flatMap(m, f) g) = flatMap(m, λx ⟶ flatMap(f(x), g)` - associativity
+
 ## HKT limit in Java
 
-These functions that we just discussed `map(...)`, `ap(...)` and `flatMap(...)` cannot be expressed in java in common interface or class that concrete implementations would extend or inherit. The reason for that is absence of support for Higher Kinded Types in Java. Let's imagine what that would like and that will make immediately obvious why that cannot be done in Java. For example we could define a Functor like so
+Functions that we just discussed `map(...)`, `ap(...)` and `flatMap(...)` cannot be expressed in java in common interface or class that concrete implementations would extend or inherit. The reason for that is absence of support for Higher Kinded Types in Java. Let's imagine what that would like and that will make immediately obvious why that cannot be done in Java. For example we could define a Functor like so
 ```java
 interface Functor<T> {
     <A, B> T<B> map(Function<A, B> f);
