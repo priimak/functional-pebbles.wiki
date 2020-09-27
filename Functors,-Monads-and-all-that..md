@@ -80,7 +80,7 @@ With four laws:
 * `ap(f, pure(x)) = ap(pure(g ⟶ g(x)), f)` - interchange law.
 * `ap(ap(ap(pure(∘), u) v) w) = ap(u, ap(v, w))` - composition law.
 
-The first function we know and it simply a constructor. The second one is what makes this a functor and applicative. The reason that it is a functor is because function `map(...)` that defines functor can be implemented through use of `app(...)`. As name of the function suggests `ap(...)` it applies function `A ⟶ B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
+The first function `pure(...)` we know and it is simply a constructor. The second one `ap(...)` is what makes this an applicative. The reason that it is a functor is because function `map(...)` that defines functor can be implemented through use of `app(...)`. As name of the function suggests `ap(...)` it applies function `A ⟶ B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
 
 Lets see an example where such things might naturally happen in the code. Let imagine that we have database of employees. A function
 ```java
