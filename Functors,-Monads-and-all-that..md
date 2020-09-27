@@ -85,6 +85,7 @@ final class Failure<A> extends Try<A> {
     }
 }
 ```
+Notice that function `f` is called only if this instance of `Try` is a `Success`. If it is `Failure`, then function `f` is never called and it itself is returned. By looking at this code it is easy to see that the above mentioned two laws for `map(...)` are indeed satisfied.
 
 ## Applicative Functor
 
