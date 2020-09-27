@@ -84,11 +84,13 @@ The first function `pure(...)` we know and it is simply a constructor. The secon
 
 Like for functors these laws are just simple manifestations of `ap(...)` function signature. Simply looking at the signature there is almost no other way to write these laws except the way they are written above. Lets look at them one by one to see that it is so.
 
+#### Applying identity function is itself an identity operation
 ```
 ap(pure(id), fa)
 ```
 `id` is an identify function `λ.x ⟶ x`. Hence from signature it follows **ap: F&lang;A ⟶ A&rang; ⟶ F&lang;A&rang; ⟶ F&lang;A&rang;** and since `id` simply returns its argument the only way to produce `F<A>` as a result is simply return second argument to the `ap(...)` function, which is `fa`.
 
+#### Homomorphism law
 ```
 ap(pure(f), pure(x))
 ```
