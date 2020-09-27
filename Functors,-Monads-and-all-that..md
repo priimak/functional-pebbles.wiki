@@ -100,7 +100,13 @@ Let say `x` is a value of type `A`. Then `pure(x)` makes `F<A>`. Function `f` ma
 ```
 ap(f, pure(x)) = ap(pure(λ.g ⟶ g(x)), f)
 ```
-`f` is of type `F<A⟶B>`, thus inside there is a real function `f'(x)` of type `A ⟶ B`. Hence we can write `f = pure(f')`. Then above expression to the left of equals sign becomes `ap(pure(f'), pure(x))`, which we know evaluates to `pure(f'(x))` from the Homomorphism  law. And expression to the right of equals sign becomes `ap(pure(λ.g ⟶ g(x)), pure(f'))` which evaluates to `pure((λ.g ⟶ g(x))(f'))` and thus `pure(f'(x))`. This proves the equality. Note that even if `f` which is of type `F<A⟶B>` does not actually contain any function inside as in the example case of `Optional.empty()` we want to this rule to stand to be consistent with the case when `f = pure(f')`.
+`f` is of type `F<A⟶B>`, thus inside there is a real function `f'(x)` of type `A ⟶ B`. Hence we can write `f = pure(f')`. Then above expression to the left of equals sign becomes `ap(pure(f'), pure(x))`, which we know evaluates to `pure(f'(x))` from the Homomorphism  law. And expression to the right of equals sign becomes `ap(pure(λ.g ⟶ g(x)), pure(f'))` which evaluates to `pure((λ.g ⟶ g(x))(f'))` and thus `pure(f'(x))`. This proves the equality. Note that even if `f` which is of type `F<A ⟶ B>` does not actually contain any function inside as in the example case of `Optional.empty()` we want to this rule to stand to be consistent with the case when `f = pure(f')`.
+
+#### Composition law
+```
+ap(ap(ap(pure(∘), u) v) w) = ap(u, ap(v, w))
+```
+This is bit harder to read because function `ap(...)` is not used here in infix notation. In Haskell this is an infix right associative function written as `<*>` and expression above becomes `pure(∘) <*> u <*> v <*> w = u <*> (v <*> w)`[3](https://en.wikibooks.org/wiki/Haskell/Applicative_functors#The_Applicative_class).
 
 Lets see an example where such things might naturally happen in the code. Let imagine that we have database of employees. A function
 ```java
@@ -200,5 +206,6 @@ What this refers to is that type arguments in interface signature can refer only
 ## Refrences
 1. [Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
 2. [Algebraic Data Types in Scala](https://medium.com/@shannonbarnes_85491/algebraic-data-types-in-scala-701f3227fe91)
-3. [Intro to Higher Kinded Types in Haskell](https://medium.com/@patxi/intro-to-higher-kinded-types-in-haskell-df6b719e7a69)
+3. [Haskell Applicative class](https://en.wikibooks.org/wiki/Haskell/Applicative_functors#The_Applicative_class)
+4. [Intro to Higher Kinded Types in Haskell](https://medium.com/@patxi/intro-to-higher-kinded-types-in-haskell-df6b719e7a69)
 4. [Monad Laws](https://wiki.haskell.org/Monad_laws)
