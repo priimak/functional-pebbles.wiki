@@ -50,10 +50,6 @@ Type `Try` provided by the functional-pebbels library is also a functor as it co
 ```java
 abstract class Try<A> {
     public abstract <B> Try<B> map(Function<A, B> f);
-
-    public static <T> Try<T> Success(T value) {
-        return new Success(value);
-    }
 }
 
 final class Success<A> extends Try<A> {
@@ -75,16 +71,16 @@ Notice that function `f` is called only if this instance of `Try` is a `Success`
 ## Applicative Functor
 
 Applicative is a Functor that in addition to function `map(...)` has following two functions
-* **pure: A &rArr; F&lang;A&rang;**
-* **ap: F&lang;A&rArr;B&rang; &rArr; F&lang;A&rang; &rArr; F&lang;B&rang;**
+* **pure: A ⟶ F&lang;A&rang;**
+* **ap: F&lang;A ⟶ B&rang; ⟶ F&lang;A&rang; ⟶ F&lang;B&rang;**
 
 With four laws:
 * `ap(pure(id), fa) = fa` - applying identity function is itself an identity operation.
 * `ap(pure(f), pure(x)) = pure(f(x))` - homomorphism law.
-* `ap(f, pure(x)) = ap(pure(g -> g(x)), f)` - interchange law.
+* `ap(f, pure(x)) = ap(pure(g ⟶ g(x)), f)` - interchange law.
 * `ap(ap(ap(pure(∘), u) v) w) = ap(u, ap(v, w))` - composition law.
 
-The first function we know and it simply a constructor. The second one is what makes this functor and applicative. As name of the function suggests `ap(...)` it applies function `A->B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
+The first function we know and it simply a constructor. The second one is what makes this a functor and applicative. The reason that it is a functor is because function `map(...)` that defines functor can be implemented through use of `app(...)`. As name of the function suggests `ap(...)` it applies function `A ⟶ B` wrapped in the `F` effect to value contained in the `F<A>` and produces `F<B>`. 
 
 Lets see an example where such things might naturally happen in the code. Let imagine that we have database of employees. A function
 ```java
