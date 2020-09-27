@@ -86,15 +86,21 @@ Like for functors these laws are just simple manifestations of `ap(...)` functio
 
 #### Applying identity function is itself an identity operation
 ```
-ap(pure(id), fa)
+ap(pure(id), fa) = fa
 ```
 `id` is an identify function `λ.x ⟶ x`. Hence from signature it follows **ap: F&lang;A ⟶ A&rang; ⟶ F&lang;A&rang; ⟶ F&lang;A&rang;** and since `id` simply returns its argument the only way to produce `F<A>` as a result is simply return second argument to the `ap(...)` function, which is `fa`.
 
 #### Homomorphism law
 ```
-ap(pure(f), pure(x))
+ap(pure(f), pure(x)) = pure(f(x))
 ```
 Let say `x` is a value of type `A`. Then `pure(x)` makes `F<A>`. Function `f` maps values form type `A` to some type `B`. Therefore result of above expression is value of type `F<B>`. The only way to produce is such value is to apply `f` to `x` (i.e. `f(x)`) and lift result to `F<B>` by calling `pure(...)`, i.e. `pure(f(x))`. 
+
+#### Interchange law
+```
+ap(f, pure(x)) = ap(pure(λ.g ⟶ g(x)), f)
+```
+`f` is of type `F<A⟶B>`, thus inside there is a real function `f'(x)` of type `A ⟶ B`. Hence we can write `f = pure(f')`. Then above expression to the left of equals sign becomes `ap(pure(f'), pure(x))`, which we know evaluates to `pure(f'(x))` from the Homomorphism  law. And expression to the right of equals sign becomes `ap(pure(λ.g ⟶ g(x)), pure(f'))` which evaluates to `pure((λ.g ⟶ g(x))(f'))` and thus `pure(f'(x))`. This proves the equality. Note that even if `f` which is of type `F<A⟶B>` does not actually contain any function inside as in the example case of `Optional.empty()` we want to this rule to stand to be consistent with the case when `f = pure(f')`.
 
 Lets see an example where such things might naturally happen in the code. Let imagine that we have database of employees. A function
 ```java
