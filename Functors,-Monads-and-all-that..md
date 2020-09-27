@@ -162,6 +162,8 @@ And three laws
 * `flatMap(m, pure) = m` - right identity
 * `flatMap(flatMap(m, f) g) = flatMap(m, λx ⟶ flatMap(f(x), g)` - associativity
 
+There are good reasons for these laws and they are discussed in great detail in context of Haskell in [[4](https://wiki.haskell.org/Monad_laws)].
+
 ## HKT limit in Java
 
 Functions that we just discussed `map(...)`, `ap(...)` and `flatMap(...)` cannot be expressed in java in common interface or class that concrete implementations would extend or inherit. The reason for that is absence of support for Higher Kinded Types in Java. Let's imagine what that would like and that will make immediately obvious why that cannot be done in Java. For example we could define a Functor like so
@@ -198,3 +200,4 @@ What this refers to is that type arguments in interface signature can refer only
 1. [Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
 2. [Algebraic Data Types in Scala](https://medium.com/@shannonbarnes_85491/algebraic-data-types-in-scala-701f3227fe91)
 3. [Intro to Higher Kinded Types in Haskell](https://medium.com/@patxi/intro-to-higher-kinded-types-in-haskell-df6b719e7a69)
+4. [Monad Laws](https://wiki.haskell.org/Monad_laws)
