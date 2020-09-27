@@ -1,8 +1,8 @@
 ## Introduction
 
-The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now a huge number of tutorials are available online devoted to just this topic. What follows is another take on that done for the following two reasons. First is to explain to others what monads and associated functions and datatypes are. Second to explain the same to myself to have a clear picture on this topic in my own minds eye. 
+The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now a huge number of tutorials are available online devoted to this topic. What follows is another take on that done for the following two reasons. First to explain to others what monads and associated functions and datatypes are. Second to explain the same to myself to have a clear picture on this topic in my own minds eye. 
 
-First we look at what are the so called _effectful_ values and types. Then we look at functions that operated upon effectul values _functors_, _applicatives_ and _monad_ in this order, each following one is a refinement of the previous one.
+First we look at what are the so called _effectful_ values and types. Then we look at functions that operate upon effectul values. They together with laws that govern them form abstract concepts of _functor_, _applicative_ and _monad_ in this order, each following one is a refinement of the previous one.
 
 Note that code in the text below is often written in Java-like pseudo-code. The reason for that is absence of Higher Kinded Types (HKT) in Java that would allow to express ideas presented in the text in valid code.
 
@@ -10,15 +10,15 @@ Note that code in the text below is often written in Java-like pseudo-code. The 
 
 Consider an object of type `List<String>` or `Optional<Integer>` and so on. The second example can be read as `Optional` of `Interger`. In general `F<A>` read as `F` of `A`. Inside of such object might be something of type `A` and then something else, which is not `A`. That something, `F` minus `A` (in a set-theoretical notation written as `F \ A`) is known as an _effect_. Value of such type is known as _effectful value_. It can be difficult sometimes to ping down what that something else is but it is clearly there. 
 
-For `List<String>` that something is a structure in which stings are arranged inside, i.e. a list with an index and a host of methods to manipulate and inspect what is inside. Notice that `List<String>` might not actually contain any elements inside, i.e. that is an empty list and yet designation `<String>` still has meaning because that something which is not a string is still there with ability to hold strings. 
+For `List<String>` that something is a structure in which stings are arranged inside, i.e. a list with an index and a host of methods to manipulate and inspect what is inside. Notice that `List<String>` might not actually contain any elements inside, i.e. that is an empty list and yet designation `<String>` still has meaning because that something which is not a string is still there with ability and constraints to hold strings. 
 
-Similarly for `Optional<Integer>` that something else is even more abstract and it is the _optionality_ of the integer value. Variable of such type can contain integer wrapped inside of `Optional` or nothing. An instance of such type can be created by calling `Optional.of(...)` or `Optional.ofNullable(...)`. In the classical Category theory `Optional.of(...)` is a function known as `pure: A -> Optional<A>`. This function takes an object of type `A` and _lifts_ it up into effectful world of `Optional` effect. For list `pure(...)` function is simply a constructor.
+Similarly for `Optional<Integer>` that something else is even more abstract and it is the _optionality_ of the integer value. Variable of such type can contain integer wrapped inside of `Optional` or nothing. An instance of such type can be created by calling `Optional.of(...)` or `Optional.ofNullable(...)`. In the classical Category theory `Optional.of(...)` is a function known as `pure: A ⟶ Optional<A>`. This function takes an object of type `A` and _lifts_ it up into effectful world of `Optional` effect. For list `pure(...)` function is simply a constructor.
 
-Once lifted into any given effect we discover that there are common patterns of changing one effectful value into another, often of the same type. These patterns distilled to their abstract core are what is know as Functors, Applicatives, Monads and so. In Java because of lack of support for Higher Kinded Types they cannot be expressed as common independent traits (or interfaces) and always have to be attached to a specific `F<A>` type.
+Once lifted into any given effect we discover that there are common patterns of changing one effectful value into another. These patterns distilled to their abstract core are what is know as Functors, Applicatives, Monads and so. In Java because of lack of support for Higher Kinded Types they cannot be expressed as common independent traits (or interfaces) and always have to be attached to a specific `F<A>` type.
 
-Another way of thinking about effects is in terms of computations that can be performed on effectful values. Thus effects become manifest through application of specific functions (_effectful compuations_ so to speak). When we look below at methods `map(...)`, `ap(...)` and `flatMap(...)` depending a particular effect type they will have a different behavior specific to that type and an effect hidden in that type. 
+Another way of thinking about effects is in terms of computations that can be performed on effectful values. The effects become manifest through application of specific functions (aka. _effectful compuations_). When we look below at methods `map(...)`, `ap(...)` and `flatMap(...)` depending a particular effect type they will have a different behavior specific to that type and an effect contained within.
 
-There are at least two effect encoding types in standard Java API. They are `List<T>` and `Optional<T>`. Library functional-pebbels introduces another one `Try<T>`. Once value or values of type `<T>` is put inside of one these objects it can be taken out and brought back to the usual imperative programming world, for example for `Optional<T>` and `Try<T>`  you can call method `get()` to do so. If, however, we restrict ourselves to functions return effectful values such as `map(...)` or `flatMap(...)` and so on that are discussed below, then our program lives in the world of effective computations. And for different types meaning of these functions (`map(...)` etc.) varies and that meaning is how different effects express themselves.
+There are two commonly used effect encoding types in standard Java API. They are `List<T>` and `Optional<T>`. Library functional-pebbels introduces another one `Try<T>`. Once value or values of type `<T>` is put inside of one these objects it can be taken out and brought back to the usual imperative programming world, for example for `Optional<T>` and `Try<T>`  you can call method `get()` to do so. If, however, we restrict ourselves to functions that return effectful values such as `map(...)` or `flatMap(...)` and so on that are discussed below, then our program lives in the world of effective computations. For different types meaning of these functions (`map(...)` etc.) varies and that meaning is how different effects express themselves.
 
 [[/images/effects.svg|effects]]
 
@@ -26,7 +26,7 @@ There are at least two effect encoding types in standard Java API. They are `Lis
 
 Functor is:
 * **F&lang;A&rang;** - effectful type
-* Method **map: F&lang;A&rang; ⇒ (A ⇒ B) ⇒ F&lang;B&rang;**
+* Method **map: F&lang;A&rang; ⟶ (A ⟶ B) ⟶ F&lang;B&rang;**
 
 With two laws for the `map(...)` function.
 * `map(fa, id) = fa`, where `id` is identity function. This is known as _identity morphism law_.
