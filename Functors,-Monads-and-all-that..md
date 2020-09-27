@@ -44,31 +44,16 @@ Here `map(...)` is written in _infix_ position but it does have the same two arg
 
 For lists meaning of the function `map(...)` is quite obvious. It _maps_ each element in a list to a new element in some other list. For `Optional` this could be a bit trickier. Let try to imagine what that cold be. 
 
-In Java when looking at a newly constructed `Optional` it is not immediately obvious it is a really a thing of two exclusive possible types. Such types are known as _Sum Types_ and a part of larger so called _Algebraic Data Types_ (ADT) [[2](https://medium.com/@shannonbarnes_85491/algebraic-data-types-in-scala-701f3227fe91)]. If `Optional<Integer>` contains an integer then it really could be `new Some<Integer>(...)` and if it does not contain anything that it could be `new Nothing<Integer>()`. The actual implementation can be different but conceptually it is exactly what that is. Conceptually `map(...)` function for `Optional` can be written as 
-
-```java
-interface Optional<A> {
-    <B> Optional<B> map(Function<A, B> f)
-}
-
-class Some<A> implements Optional<A> {
-    A value;
-    <B> Optional<B> map(Function<A, B> f) {
-       return f.apply(value);
-    }
-}
-
-class None<A> implements Optional<A> {
-    <B> Optional<B> map(Function<A, B> f) {
-       return new None<B>();
-    }
-}
-```
+In Java when looking at a newly constructed `Optional` it is not immediately obvious it is a really a thing of two exclusive possible types. Such types are known as _Sum Types_ and a part of larger so called _Algebraic Data Types_ (ADT) [[2](https://medium.com/@shannonbarnes_85491/algebraic-data-types-in-scala-701f3227fe91)]. If `Optional<Integer>` contains an integer then it really could be `new Some<Integer>(...)` and if it does not contain anything that it could be `new Nothing<Integer>()`. The actual implementation can be different but conceptually it is exactly what that is. 
 
 Type `Try` provided by the functional-pebbels library is also a functor as it contains method [map(...)](https://javadoc.io/static/xyz.devfortress.functional.pebbles/functional-pebbles-core/1.0.0/xyz/devfortress/functional/pebbles/Try.html#map(xyz.devfortress.functional.pebbles.ThrowingFunction)). It is an effectful type with effect being the error, object of type `Throwable`. Thus `Try<A>` contains either value of type `A` or an error. Let spell it out in abbreviated form
 ```java
 abstract class Try<A> {
     public abstract <B> Try<B> map(Function<A, B> f);
+
+    public static <T> Try<T> Success(T value) {
+        return new Success(value);
+    }
 }
 
 final class Success<A> extends Try<A> {
