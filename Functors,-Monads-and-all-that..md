@@ -208,6 +208,8 @@ ap(f, a) = flatMap(a, λ.x ⟶ f.map(f' ⟶ f'(x)))
 ```
 It is trivial to see that both sides compute to value of type `F<B>`. It is, however, a bit more tedious but doable to prove that function `ap(...)` defined in this way obeys all of the applicative laws. Actual verification of that is left as an exercise to the reader.
 
+Since monad is applicative it is also a functor. Looking at function `map : F<A> ⟶ (A ⟶ B) ⟶ F<B>` vs `flatMap : F<A> ⟶ (A ⟶ F<B>) ⟶ F<B>` there is a distinction that needs to be pointed out. In case of `map(...)` effect contained in the first argument is preserved in the transformation, i.e. function `A ⟶ B` only changes value contained in the effect `F<A>` but exerts no control of the effect. Function `flatMap(...)` on the other hand gives control over the resulting effect to the function `A ⟶ F<B>` itself.
+
 #### Example
 ```java
 abstract class Try<A> {
