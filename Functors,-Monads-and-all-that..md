@@ -284,7 +284,7 @@ error: > expected
     interface Functor<A, T<A>> {
                           ^
 ```
-What this refers to is that type arguments in interface signature can refer only to a concrete type and not a type that yet to be constructed, which is what that `T<A>` refers to. That is what Higher Kinded Types refer to, i.e. an ability to define some behavior on not fully defined types. And when such types becomes fully defined that happens through the type constructor. Hence in Java patterns of functors, applicatives and monads cannot be extracted into a common interface (i.e. type).
+What this refers to is that type arguments in interface signature can refer only to a concrete type and not a type that is yet to be constructed, which is what that `T<A>` refers to. That is what Higher Kinded Types refer to, i.e. an ability to define some behavior on not fully defined types. And when such types becomes fully defined that happens through the type constructor. Hence in Java patterns of functors, applicatives and monads cannot be extracted into a common interface (i.e. type).
 
 ## Refrences
 1. [Functional Programming with Effects by Rob Norris.](https://www.youtube.com/watch?v=30q6BkBv5MY)
