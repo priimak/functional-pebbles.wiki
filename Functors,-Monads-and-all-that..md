@@ -108,7 +108,7 @@ ap(ap(ap(pure(∘), u) v) w) = ap(u, ap(v, w))
 ```
 This is bit harder to read because function `ap(...)` is not used here in infix notation. In Haskell this is an infix right associative function written as `<*>` and so expression above becomes `pure(∘) <*> u <*> v <*> w = u <*> (v <*> w)` [[3]](https://en.wikibooks.org/wiki/Haskell/Applicative_functors#The_Applicative_class). 
 
-Lets unwrap it step by step. Function call `ap(pure(∘), u)` is evaluated first. Note that `∘` is a function that combines other functions. Hence `u` must of some type `F<B ⟶ C>`. For simplicity sake we assume that `u = pure(u')` where `u'` has type `B ⟶ C`. Therefore `ap(pure(∘), u)` becomes `ap(pure(∘), pure(u'))` which gives `pure(u' ∘)`. The thing inside of `pure(...)` here is still a function that is awaiting second argument. 
+Lets unwrap it step by step. Function call `ap(pure(∘), u)` is evaluated first. Note that `∘` is a function that combines other functions. Hence `u` must be of type `F<B ⟶ C>`. For simplicity sake we assume that `u = pure(u')` where `u'` has type `B ⟶ C`. Therefore `ap(pure(∘), u)` becomes `ap(pure(∘), pure(u'))` which gives `pure(u' ∘)`. The thing inside of `pure(...)` here is still a function that is awaiting second argument. 
 
 Now we evaluate `ap(ap(pure(∘), u) v)` which reduces to `ap(pure(u' ∘), v)`. Like we `u` we can assume `v = pure(v')` where `v'` has type `A ⟶ B` and so `ap(pure(u' ∘), v)` reduces to `ap(pure(u' ∘), pure(v'))` which returns `pure(u' ∘ v')`. Here function inside of `pure(...)` has type `A ⟶ C` and can be written in lambda function form like so `λ.x ⟶ u'(v'(x))`. 
 
