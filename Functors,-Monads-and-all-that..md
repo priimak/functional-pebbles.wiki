@@ -210,7 +210,7 @@ It is trivial to see that both sides compute to value of type `F<B>`. It is, how
 
 Since monad is applicative it is also a functor. Looking at function `map : F<A> ⟶ (A ⟶ B) ⟶ F<B>` vs `flatMap : F<A> ⟶ (A ⟶ F<B>) ⟶ F<B>` there is a distinction that needs to be pointed out. In case of `map(...)` effect contained in the first argument is preserved in the transformation, i.e. function `A ⟶ B` only changes value contained in the effect `F<A>` but exerts no control of the effect. Function `flatMap(...)` on the other hand gives control over the resulting effect to the function `A ⟶ F<B>` itself.
 
-#### Example
+#### Example `Try<A>`
 ```java
 abstract class Try<A> {
     public abstract <B> Try<B> map(Function<A, B> f);
@@ -239,6 +239,20 @@ class Failure<A> extends Try<A> {
     }
 }
 ```
+
+#### Example `List<A>`
+
+Concept expressed by the function `flatMap(...)` is particularly intuitive for the type `List<A>`. 
+
+Let say we have a list of integers `List(1, 2)` and we want to convert it to a `List(1, 1, 2, 2)`, i.e. a list where each element appears twice. If we do
+```
+map(List(1, 2), λ.x ⟶ List(x, x))
+```
+then we will get `List(List(1, 1), List(2, 2))`, while doing
+```
+flatMap(List(1, 2), λ.x ⟶ List(x, x))
+```
+produces the desired output `List(1, 1, 2, 2)`. The sub-lists were _flattened out_. Hence the name `flatMap(...)`.
 
 ## HKT limit in Java
 
