@@ -199,6 +199,15 @@ flatMap(flatMap(m, f) g) = flatMap(m, λ.x ⟶ flatMap(f(x), g))
 ```
 We follow the same rule as above. `m = pure(m')`, then `flatMap(m, f)` becomes `flatMap(pure(m'), f)` which gives `f(m')` and then outer `flatMap(...)` becomes `flatMap(f(m'), g)`. Now in the expression to the right of the equal sign `flatMap(m, λ.x ⟶ flatMap(f(x), g))` becomes `flatMap(pure(m'), λ.x ⟶ flatMap(f(x), g))` which gives `(λ.x ⟶ flatMap(f(x), g))(m')` evaluation of which returns `flatMap(f(m'), g)`. Thus both sides evaluate to the same value. For `m = pure(m')` this law can be proved. In general case, however, it is defined as a law to which `flatMap(...)` must obey in order to define a monad.
 
+#### Monad is Applicative
+We can now derive `ap(...)` function as it is defined in applicative from `flatMap(...)`. Just following the function signature we can write
+```
+F<A ⟶ B> f = ...
+F<A> a = ...
+ap(f, a) = flatMap(a, λ.x ⟶ f.map(f' ⟶ f'(x)))
+```
+It is trivial to see that both sides compute to value of type `F<B>`. It is, however, a bit more tedious but doable to prove that function `ap(...)` defined in this way obeys all of the applicative laws. Actual verification of that is left as an exercise to the reader.
+
 #### Example
 ```java
 abstract class Try<A> {
