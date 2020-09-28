@@ -192,6 +192,7 @@ If `x` if a of type `A`, then `pure(x)` has type `F<A>` and `f` has type `A ⟶ 
 ```
 flatMap(m, pure) = m
 ```
+Assume `m = pure(m')` then `flatMap(m, pure)` becomes `flatMap(pure(m'), pure)`. From left identity law it gives `pure(m')` and that is exactly equals `m`. Hence right identity can be proved for `m = pure(m')` and is a law for general case. 
 
 #### Associativity
 ```
