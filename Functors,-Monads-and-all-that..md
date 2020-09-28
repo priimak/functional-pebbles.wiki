@@ -252,7 +252,12 @@ then we will get `List(List(1, 1), List(2, 2))`, while doing
 ```
 flatMap(List(1, 2), λ.x ⟶ List(x, x))
 ```
-produces the desired output `List(1, 1, 2, 2)`. The sub-lists were _flattened out_. Hence the name `flatMap(...)`.
+produces the desired output `List(1, 1, 2, 2)`. The sub-lists were _flattened out_. Hence the name `flatMap(...)`. 
+
+In Java this operation is written like so
+```java
+List.of(1, 2).stream().map(x -> List.of(x, x).stream()).collect(Collectors.toList());
+```
 
 ## HKT limit in Java
 
