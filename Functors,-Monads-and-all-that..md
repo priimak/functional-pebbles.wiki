@@ -100,7 +100,7 @@ Let say `x` is a value of type `A`. Then `pure(x)` makes `F<A>`. Function `f` ma
 ```
 ap(f, pure(x)) = ap(pure(λ.g ⟶ g(x)), f)
 ```
-`f` is of type `F<A⟶B>`, thus inside there is a real function `f'(x)` of type `A ⟶ B`. Hence we can write `f = pure(f')`. Then above expression to the left of equals sign becomes `ap(pure(f'), pure(x))`, which we know evaluates to `pure(f'(x))` from the Homomorphism  law. And expression to the right of equals sign becomes `ap(pure(λ.g ⟶ g(x)), pure(f'))` which evaluates to `pure((λ.g ⟶ g(x))(f'))` and thus `pure(f'(x))`. This proves the equality. Note that even if `f` which is of type `F<A ⟶ B>` does not actually contain any function inside as in the example case of `Optional.empty()` we want to this rule to stand to be consistent with the case when `f = pure(f')`.
+`f` is of type `F<A ⟶ B>`, thus inside there is a real function `f'(x)` of type `A ⟶ B`. Hence we can write `f = pure(f')`. Then above expression to the left of equals sign becomes `ap(pure(f'), pure(x))`, which we know evaluates to `pure(f'(x))` from the Homomorphism  law. And expression to the right of equals sign becomes `ap(pure(λ.g ⟶ g(x)), pure(f'))` which evaluates to `pure((λ.g ⟶ g(x))(f'))` and thus `pure(f'(x))`. This proves the equality. Note that even if `f` which is of type `F<A ⟶ B>` does not actually contain any function inside as in the example case of `Optional.empty()` we want to this rule to stand to be consistent with the case when `f = pure(f')`.
 
 #### Composition law
 ```
@@ -138,7 +138,8 @@ bonusPayoutFunction.ap(percentBonus)
 ```
 Alas, such function does not exist in `Optional`. Nevertheless since `Optional` is a monad function `ap(...)` can be implemented in terms of monadic function `flatMap(...)`.
 
-Note also that if functor is Applicative it is also a regular Functor because `map(F<A>, A -> B)` can be defined in through `ap(...)` function.
+#### Applicative is a Functor
+Applicative it is also a regular Functor because `map(F<A>, A -> B)` can be defined in through `ap(...)` function.
 ```java
 interface Applicative<A> {
     static <T> Applicative<T> pure(T a) { ... }
