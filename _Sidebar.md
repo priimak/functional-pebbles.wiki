@@ -1,0 +1,1 @@
+[Introduction](https://github.com/priimak/functional-pebbles/wiki/Functors,-Monads-and-all-that.#introduction)
