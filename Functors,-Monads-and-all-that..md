@@ -1,6 +1,6 @@
 ## Introduction
 
-The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now a huge number of tutorials are available online devoted to this topic. What follows is another take on that done for the following two reasons. First to explain to others what monads and associated functions and datatypes are. Second to explain the same to myself to have a clear picture on this topic in my own minds eye. 
+The most important element of _functional-pebbels_ library is a `Try` monad. But what is a _monad_? By now a huge number of tutorials are available online devoted to this topic. What follows is another take on this topic.
 
 First we look at what are the so called _effectful_ values and types. Then we look at functions that operate upon effectul values. They together with laws that govern them form abstract concepts of _functor_, _applicative_ and _monad_ in this order, each following one is a refinement of the previous one.
 
@@ -173,14 +173,31 @@ Likewise we can define `ap(...)` through `zip(...)`.
 ## Monad
 Monads are Applicative Functors with additional method `flatMap(...)`.
 
-* **flatMap: F&lang;A&rang; &rArr; (A &rArr; F&lang;B&rang;) &rArr; F&lang;B&rang;**
+* **flatMap: F&lang;A&rang; ⟶ (A ⟶ F&lang;B&rang;) ⟶ F&lang;B&rang;**
 
 And three laws
 * `flatMap(pure(x), f) = f(x)` - left identity
 * `flatMap(m, pure) = m` - right identity
-* `flatMap(flatMap(m, f) g) = flatMap(m, λx ⟶ flatMap(f(x), g)` - associativity
+* `flatMap(flatMap(m, f) g) = flatMap(m, λ.x ⟶ flatMap(f(x), g))` - associativity
 
-There are good reasons for these laws and they are discussed in great detail in context of Haskell in [[4](https://wiki.haskell.org/Monad_laws)].
+There are good reasons for these laws and they are discussed in great detail in context of Haskell in [[4](https://wiki.haskell.org/Monad_laws)]. Like for functors they naturally fall out of from the `flatMap(...)` function signature.
+
+#### Left identity
+```
+flatMap(pure(x), f) = f(x)
+```
+If `x` if a of type `A`, then `pure(x)` has type `F<A>` and `f` has type `A ⟶ F<B>`. Like with function `map(...)` in functor there is no other way to produce `F<B>` except by applying `f` to `x`, i.e. `f(x)`.
+
+#### Right identity
+```
+flatMap(m, pure) = m
+```
+
+#### Associativity
+```
+flatMap(flatMap(m, f) g) = flatMap(m, λ.x ⟶ flatMap(f(x), g))
+```
+We follow the same rule as above. `m = pure(m')`, then `flatMap(m, f)` becomes `flatMap(pure(m'), f)` which gives `f(m')` and then outer `flatMap(...)` becomes `flatMap(f(m'), g)`. Now in the expression to the right of the equal sign `flatMap(m, λ.x ⟶ flatMap(f(x), g))` becomes `flatMap(pure(m'), λ.x ⟶ flatMap(f(x), g))` which gives `(λ.x ⟶ flatMap(f(x), g))(m')` evaluation of which returns `flatMap(f(m'), g)`. Thus both sides evaluate to the same value. For `m = pure(m')` this law can be proved. In general case, however, it is defined as a law to which `flatMap(...)` must obey in order to define a monad.
 
 ## HKT limit in Java
 
