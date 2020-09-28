@@ -155,7 +155,7 @@ Hence _every Applicative is also a Functor_.
 #### Alternative form for Applicative
 Applicative sometimes defined in term of another function `zip(...)` that combines two applicatives into one applicative of tuple of values.
 
-**zip: F&lang;A&rang; &rArr; F&lang;B&rang; &rArr; F&lang;Tuple&lang;A, B&rang;&rang;**
+**zip: F&lang;A&rang; ⟶ F&lang;B&rang; ⟶ F&lang;Tuple&lang;A, B&rang;&rang;**
 
 For example it is reasonable to have such function for two `Optional` values `Optional<A>` and `Optional<B>`. If any of these two `Optional` are empty then result is also an empty `Optional`, otherwise is `Optional` containing the tuple. Function `zip(...)` can be implemented through `ap(...)`
 ```java
@@ -198,6 +198,36 @@ flatMap(m, pure) = m
 flatMap(flatMap(m, f) g) = flatMap(m, λ.x ⟶ flatMap(f(x), g))
 ```
 We follow the same rule as above. `m = pure(m')`, then `flatMap(m, f)` becomes `flatMap(pure(m'), f)` which gives `f(m')` and then outer `flatMap(...)` becomes `flatMap(f(m'), g)`. Now in the expression to the right of the equal sign `flatMap(m, λ.x ⟶ flatMap(f(x), g))` becomes `flatMap(pure(m'), λ.x ⟶ flatMap(f(x), g))` which gives `(λ.x ⟶ flatMap(f(x), g))(m')` evaluation of which returns `flatMap(f(m'), g)`. Thus both sides evaluate to the same value. For `m = pure(m')` this law can be proved. In general case, however, it is defined as a law to which `flatMap(...)` must obey in order to define a monad.
+
+#### Example
+```java
+abstract class Try<A> {
+    public abstract <B> Try<B> map(Function<A, B> f);
+    public abstract <B> Try<B> flatMap(Function<A, Try<B>> f);
+}
+
+class Success<A> extends Try<A> {
+    A a;
+    public <B> Try<B> map(Function<A, B> f) {
+        return Success<>(f.apply(a));
+    }
+
+    public <B> Try<B> flatMap(Function<A, Try<B>> f) {
+        return f.apply(a);
+    }
+}
+
+class Failure<A> extends Try<A> {
+    Throwable error;
+    public <B> Try<B> map(Function<A, B> f) {
+        return (Try<B>) this;
+    }
+
+    public <B> Try<B> flatMap(Function<A, Try<B>> f) {
+        return (Try<B>) this;
+    }
+}
+```
 
 ## HKT limit in Java
 
